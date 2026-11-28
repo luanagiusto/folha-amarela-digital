@@ -75,4 +75,4 @@ export interface InteresseDestaque {
 }
 
 export const CATEGORIAS = ['Alimentação', 'Serviços', 'Pet Shop', 'Saúde'] as const;
-export const CIDADE_PADRAO = 'Paraisópolis';
+export const CIDADE_PADRAO = 'Itajubá';

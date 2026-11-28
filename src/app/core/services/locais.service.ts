@@ -11,13 +11,14 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore';
+import { MOCK_LOCAIS_ITAJUBA } from '../data/mock-itajuba';
 import { db } from '../firebase';
 import { Local, LocalForm } from '../models/models';
 import { limparWhatsApp } from '../utils/texto';
 
 @Injectable({ providedIn: 'root' })
 export class LocaisService {
-  /** Locais aprovados/ativos, atualizados em tempo real. */
+  /** Locais aprovados/ativos, atualizados em tempo real (com fallback mock para Itajubá). */
   readonly locais = signal<Local[]>([]);
   readonly carregando = signal(true);
 
@@ -26,22 +27,31 @@ export class LocaisService {
     onSnapshot(
       q,
       (snap) => {
-        this.locais.set(snap.docs.map((d) => ({ idDoc: d.id, ...d.data() }) as Local));
+        const docs = snap.docs.map((d) => ({ idDoc: d.id, ...d.data() }) as Local);
+        this.locais.set(docs.length ? docs : MOCK_LOCAIS_ITAJUBA);
         this.carregando.set(false);
       },
       (e) => {
         console.error(e);
+        this.locais.set(MOCK_LOCAIS_ITAJUBA);
         this.carregando.set(false);
       },
     );
   }
 
   async obterPorId(id: string): Promise<Local | null> {
-    const snap = await getDoc(doc(db, 'locais', id));
-    return snap.exists() ? ({ idDoc: snap.id, ...snap.data() } as Local) : null;
+    const mock = MOCK_LOCAIS_ITAJUBA.find((item) => item.idDoc === id);
+    if (mock) return mock;
+
+    try {
+      const snap = await getDoc(doc(db, 'locais', id));
+      return snap.exists() ? ({ idDoc: snap.id, ...snap.data() } as Local) : null;
+    } catch (e) {
+      console.error(e);
+      return null;
+    }
   }
 
-  /** Perfis que o usuário administra (proprietarioUid == uid). */
   observarMeusLocais(uid: string, cb: (l: Local[]) => void): Unsubscribe {
     const q = query(collection(db, 'locais'), where('proprietarioUid', '==', uid));
     return onSnapshot(
@@ -51,7 +61,6 @@ export class LocaisService {
     );
   }
 
-  /** Novo cadastro: entra como `pendente` e passa por revisão. */
   async criar(f: LocalForm, uid: string | null): Promise<void> {
     await addDoc(collection(db, 'locais'), {
       nome: f.nome.trim(),
@@ -70,6 +79,7 @@ export class LocaisService {
       status: 'pendente',
       destaque: false,
       plano: 'gratuito',
+      verificado: false,
       criadoEm: serverTimestamp(),
     });
   }
