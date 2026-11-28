@@ -18,7 +18,7 @@
           </button>
           <div class="hero-bairro">
             <i class="fas fa-map-signs"></i>
-            <select [ngModel]="dir.bairro()" (ngModelChange)="dir.setBairro($event)">
+            <select [ngModel]="dir.bairro()" (ngModelChange)="selecionarBairro($event)">
               <option value="">Todos os Bairros</option>
               @for (b of dir.bairros(); track b) { <option [value]="b">{{ b }}</option> }
             </select>
@@ -28,7 +28,7 @@
           <i class="fas fa-search search-icon"></i>
           <input type="search" class="search-bar" name="busca-diretorio" autocomplete="off" autocapitalize="off"
                  spellcheck="false" placeholder="Ex.: eletricista, padaria, aluguel..."
-                 [ngModel]="dir.busca()" (ngModelChange)="dir.setBusca($event)">
+                 [ngModel]="dir.busca()" (ngModelChange)="buscar($event)">
         </div>
         <div class="hero-hint"><i class="fas fa-lightbulb"></i> Busque por nome, serviço, categoria ou bairro.</div>
       </div>
@@ -45,14 +45,17 @@
     <div class="home-section-heading">
       <div><span class="section-kicker">EXPLORE</span><h2>O que você procura hoje?</h2></div>
       <div class="search-meta">
-        @if (dir.busca().trim()) { {{ dir.filtrados().length }} resultado(s) encontrado(s). }
+        @if (dir.busca().trim() || dir.categoria() || dir.bairro()) {
+          {{ dir.filtrados().length }} resultado(s) encontrado(s).
+          <button type="button" class="btn-page" style="margin-left:8px;" (click)="dir.limparFiltros()">Limpar</button>
+        }
       </div>
     </div>
 
     <div #secaoServicos>
       <div class="categorias home-categorias">
         @for (c of categorias; track c.nome) {
-          <div class="cat-item" [class.active]="dir.categoria() === c.valor" (click)="dir.setCategoria(c.valor)">
+          <div class="cat-item" [class.active]="dir.categoria() === c.valor" (click)="selecionarCategoria(c.valor)">
             <div class="cat-icon"><i class="fas" [class]="c.icone"></i></div>
             <div class="cat-name">{{ c.nome }}</div>
             <small>{{ c.sub }}</small>
@@ -75,7 +78,9 @@
         </div>
       </div>
 
-      <h3 class="secao-header"><i class="fas fa-store-alt"></i> Estabelecimentos &amp; Prestadores</h3>
+      <h3 #blocoResultados class="secao-header" style="scroll-margin-top: 84px;">
+        <i class="fas fa-store-alt"></i> Estabelecimentos &amp; Prestadores
+      </h3>
 
       <div class="lista-locais">
         @if (locais.carregando()) {
