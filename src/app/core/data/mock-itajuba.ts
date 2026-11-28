@@ -13,6 +13,7 @@ export const MOCK_LOCAIS_ITAJUBA: Local[] = [
     keywords: 'mecanico, oficina, freio, suspensao, oleo, revisao, carro nao pega, motor',
     whatsapp: '35999110001',
     destaque: true,
+    verificado: true,
     status: 'aprovado',
   },
   {
@@ -27,6 +28,7 @@ export const MOCK_LOCAIS_ITAJUBA: Local[] = [
     keywords: 'borracharia, borracheiro, pneu furado, calibragem, roda, socorro pneu, vulcanizacao',
     whatsapp: '35999110002',
     destaque: true,
+    verificado: false,
     status: 'aprovado',
   },
   {
@@ -41,6 +43,7 @@ export const MOCK_LOCAIS_ITAJUBA: Local[] = [
     keywords: 'eletricista auto, bateria, carro nao liga, alternador, arranque, parte eletrica',
     whatsapp: '35999110003',
     destaque: false,
+    verificado: false,
     status: 'aprovado',
   },
   {
@@ -55,6 +58,7 @@ export const MOCK_LOCAIS_ITAJUBA: Local[] = [
     keywords: 'borracharia, pneu moto, pneu carro, remendo, camara de ar',
     whatsapp: '35999110004',
     destaque: false,
+    verificado: false,
     status: 'aprovado',
   },
 ];

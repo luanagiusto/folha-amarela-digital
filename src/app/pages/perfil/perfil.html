@@ -24,10 +24,15 @@
 
     @case ('ok') {
       @let l = local()!;
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px;box-shadow:var(--shadow);">
-        @if (destaque()) { <div class="featured-badge" style="margin-bottom:12px;">★ Em destaque</div> }
+     <div style="background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:36px;box-shadow:var(--shadow);">
+    @if (destaque() || l.verificado) {
+      <div class="badges-container-inline" style="margin-bottom:12px;">
+        @if (destaque()) { <span class="featured-badge">★ Em destaque</span> }
+        @if (l.verificado) { <span class="verified-badge">✓ Verificado</span> }
+      </div>
+    }
 
-        <h1 style="font-size:clamp(24px,4vw,32px);font-weight:850;color:var(--dark);margin-bottom:12px;line-height:1.2;">{{ nome() }}</h1>
+    <h1 style="font-size:clamp(24px,4vw,32px);font-weight:850;color:var(--dark);margin-bottom:12px;line-height:1.2;">{{ nome() }}</h1>
 
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
           <span class="status-badge" style="background:var(--purple);color:white;">

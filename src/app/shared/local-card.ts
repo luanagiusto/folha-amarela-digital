@@ -11,7 +11,16 @@ import {
   template: `
     <article class="card-local" [class.is-featured]="destaque()">
       <div class="card-body">
-        @if (destaque()) { <div class="featured-badge">★ Patrocinado</div> }
+        @if (destaque() || local().verificado) {
+          <div class="badges-container-inline" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            @if (destaque()) {
+              <span class="featured-badge" style="margin:0;display:inline-flex;align-items:center;">★ Patrocinado</span>
+            }
+            @if (local().verificado) {
+              <span class="verified-badge" style="margin:0;display:inline-flex;align-items:center;">✓ Verificado</span>
+            }
+          </div>
+        }
 
         <div class="card-topline"><div class="card-title">{{ nome() }}</div></div>
 
@@ -22,9 +31,6 @@ import {
 
         @if (local().descricao || local().servicos) {
           <p class="card-description">{{ descricaoCurta() }}</p>
-        }
-        @if (local().keywords || local().palavrasChave) {
-          <div class="card-keywords">Encontre por: {{ local().keywords || local().palavrasChave }}</div>
         }
 
         <div class="card-actions">
